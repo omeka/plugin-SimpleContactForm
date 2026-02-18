@@ -35,7 +35,7 @@ $view = get_view();
     </div>
     <div class="inputs five columns omega">
         <p class="explanation">
-            <?php echo __('The email address that receives notifications that someone has submitted a message through the contact form. If blank, you will not be forwarded messages from your users.'); ?>
+            <?php echo __('The email address that receives notifications that someone has submitted a message through the contact form. If blank, you will not be forwarded messages from your users. You can add multiple email addresses separated by semicolons.'); ?>
         </p>
         <?php echo $view->formText('forward_to_email', $forward_to_email); ?>
     </div>

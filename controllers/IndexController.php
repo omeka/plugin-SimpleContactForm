@@ -71,13 +71,15 @@ class SimpleContactForm_IndexController extends Omeka_Controller_AbstractActionC
     protected function sendEmailNotification($formEmail, $formName, $formMessage) 
     {
         //notify the admin
-        //use the admin email specified in the plugin configuration.
-        $forwardToEmail = get_option('simple_contact_form_forward_to_email');
-        if (!empty($forwardToEmail)) {
+        //use the admin email(s) specified in the plugin configuration:
+        $forwardToEmails = array_filter(array_map('trim', explode(';', get_option('simple_contact_form_forward_to_email'))), 'strlen');
+        if (!empty($forwardToEmails)) {
             $mail = new Zend_Mail('UTF-8');
             $mail->setBodyText(__('%1$s <%2$s> sent the following message:', $formName, $formEmail) . "\n\n" . $formMessage);
             $mail->setFrom($formEmail, $formName);
-            $mail->addTo($forwardToEmail);
+            foreach ($forwardToEmails as $forwardToEmail) {
+                $mail->addTo($forwardToEmail);
+            }
             $mail->setSubject(get_option('site_title') . ' - ' . __('A User Has Contacted You'));
             $mail->send();
         }
